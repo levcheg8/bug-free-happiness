@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя первая страница</title>
+</head>
+<body>
+<h1>Пошел нафиг, сайт закрыт!</h1>
+<p>Это мой первый абзац.</p>
+
+    <button onclick="alert('Привет! ты попал на сайт, чтобы выйти нажми кнопку.')">нажми меня!</button>
+    <button onclick="showImage1()">открыть первую картинку</button>
+    <button id="hideBtn1" onclick="hideImage1()" style="display:none;">Скрыть первую картинку</button>
+
+    <br><br>
+
+    <button onclick="showImage2()">открыть втрую картинку</button>
+    <button id="hideBtn2" onclick="hideImage2()" style="display:none;">Скрыть вторую картинку</button>
+    <br><br>
+
+    <img id="img1" src="misurina-sunset_181624-34793.avif" style="display:none; width:700px;">
+    <img id="img2" src="6476902defbcecafb7af7d19a8deaf54.jpg" style="display:none; width:700px;">
+
+    <script>
+        let timer1, timer2;
+
+        function showImage1() {
+            let img = document.getElementById('img1');
+            let hideBtn = document.getElementById('hideBtn1');
+
+            img.style.display = 'block';
+            hideBtn.style.display = 'inline-block';
+
+            clearTimeout(timer1);
+
+            timer1 = setTimeout(function() {
+                hideImage1();
+            }, 10000);
+        }
+
+        function hideImage1() {
+            let img = document.getElementById('img1');
+            let hideBtn = document.getElementById('hideBtn1');
+
+            img.style.display = 'none';
+            hideBtn.style.display = 'none';
+            clearTimeout(timer1);
+        }
+
+
+        function showImage2() {
+            let img = document.getElementById('img2');
+            let hideBtn = document.getElementById('hideBtn2');
+
+            img.style.display = 'block';
+            hideBtn.style.display = 'inline-block';
+
+            clearTimeout(timer2);
+
+            timer2 = setTimeout(function() {
+                hideImage2();
+            }, 10000);
+        }
+
+        function hideImage2() {
+            let img = document.getElementById('img2');
+            let hideBtn = document.getElementById('hideBtn2');
+
+            img.style.display = 'none';
+            hideBtn.style.display = 'none';
+            clearTimeout(timer2);
+        }
+
+    </script>
+</body>
+</html>
